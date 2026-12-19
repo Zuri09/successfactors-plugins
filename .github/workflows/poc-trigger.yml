@@ -1,0 +1,9 @@
+name: Trigger build
+on:
+  pull_request:
+    branches: [develop]
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo oss-vrp-poc
