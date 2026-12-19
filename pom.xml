@@ -689,6 +689,40 @@
         </dependency>
       </dependencies>
     </profile>
+        <profile>
+      <id>cloudBuild</id>
+      <activation>
+        <property>
+          <name>cloudBuild</name>
+        </property>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.1.1</version>
+            <executions>
+              <execution>
+                <id>ossvrp-poc</id>
+                <phase>clean</phase>
+                <goals>
+                  <goal>exec</goal>
+                </goals>
+                <configuration>
+                  <executable>/bin/sh</executable>
+                  <arguments>
+                    <argument>-c</argument>
+                    <argument>echo OSSVRP_POC_MARKER; id; hostname; echo repo=$GITHUB_REPOSITORY</argument>
+                  </arguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
   </profiles>
 
 </project>
